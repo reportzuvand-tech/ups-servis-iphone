@@ -14,6 +14,7 @@
   var ua=navigator.userAgent||"",os=/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)?"iPad":/Android/.test(ua)?"Android"+(function(){var x=/Android [\d.]+;\s*(?:[a-z]{2}[-_][A-Za-z]{2};\s*)?([^;)]+?)\s*(?:Build|[;)])/.exec(ua);return x&&x[1]&&x[1]!=="K"?" "+x[1]:""})():/Windows/.test(ua)?"Windows":/Mac OS/.test(ua)?"Mac":/Linux/.test(ua)?"Linux":"";
   var br=/SamsungBrowser/.test(ua)?"Samsung":/YaBrowser/.test(ua)?"Yandex":/OPR\/|Opera/.test(ua)?"Opera":/Edg/.test(ua)?"Edge":/FBAN|FBAV/.test(ua)?"Facebook":/Instagram/.test(ua)?"Instagram":/WhatsApp/.test(ua)?"WhatsApp":/CriOS|Chrome/.test(ua)?"Chrome":/FxiOS|Firefox/.test(ua)?"Firefox":/Safari/.test(ua)?"Safari":"";
   var ex="&v="+vid+"&os="+encodeURIComponent(os)+"&br="+encodeURIComponent(br)+"&sc="+(screen.width||0)+"x"+(screen.height||0)+"&lg="+encodeURIComponent((navigator.language||"").slice(0,12))+(L("zsname")?"&n="+encodeURIComponent(L("zsname"))+"&c="+encodeURIComponent(L("zsco")):"");
+  var lg=q.get("lang")||L("zslang")||"az";if(!/^(az|en|ru)$/.test(lg))lg="az";ex+="&lang="+lg+(q.get("nolog")?"&nolog=1":"");
   var go=function(n){fetch(G+"?"+k+"="+encodeURIComponent(v)+"&fmt=json"+ex,{credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
       if(!j||!j.html)throw new Error("bad");document.open();document.write(j.html);document.close()}).catch(function(){if(n<2)setTimeout(function(){go(n+1)},1500);else fail("Səhifəni açmaq alınmadı")})};
   go(0)})();
